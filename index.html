@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carcinization • Private playtest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#332451,#100d20 75%);color:#fff6df;display:grid;place-items:center;height:100dvh;font:16px system-ui}
+form{width:min(400px,92vw);padding:32px;background:#211e39;border:2px solid #746196;border-radius:14px;box-shadow:0 7px #100b20}
+h1{margin:9px 0 28px;font:700 clamp(23px,6vw,32px) monospace;letter-spacing:-1px}
+small{color:#8efadd;letter-spacing:2px;font:bold 12px monospace}
+button,input{width:100%;padding:13px;border-radius:7px;font:inherit;margin-top:9px}
+input{background:#121126;color:white;border:1px solid #9382b9}
+button{background:#ffcf79;border:0;color:#27182c;font-weight:700;cursor:pointer}
+p{color:#cfbfeb;font-size:14px;line-height:1.5;margin-bottom:0}
+canvas{width:min(100vw,177.77778dvh);height:auto;touch-action:none;image-rendering:pixelated;outline:none}
+</style>
+<form><small>PRIVATE PLAYTEST • 0.21.2</small><h1>Carcinization</h1>
+<label>Host link<input type=url required placeholder="https://…trycloudflare.com"></label>
+<button>Open playtest</button><p>Paste the current link from your host. Enter your private seat code on the next page.</p></form>
+<script>
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const url=new URL(document.querySelector('input').value)
+  if(url.protocol==='https:' && /^[a-z0-9-]+[.]trycloudflare[.]com$/.test(url.hostname) && !url.port){
+    location.assign(url.origin+'/')
+  }else alert('Use the HTTPS trycloudflare.com link sent by your host.')
+}
+</script></html>

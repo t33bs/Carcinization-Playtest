@@ -14,13 +14,19 @@ canvas{width:min(100vw,177.77778dvh);height:auto;touch-action:none;image-renderi
 </style>
 <form><small>PRIVATE PLAYTEST • 0.21.2</small><h1>Carcinization</h1>
 <label>Host link<input type=url required placeholder="https://…trycloudflare.com"></label>
-<button>Open playtest</button><p>Paste the current link from your host. Enter your private seat code on the next page.</p></form>
+<button>Open playtest</button><p>Paste the current link from your host. Enter the shared playtest code on the next page. Use the same browser to keep your save.</p></form>
 <script>
 document.querySelector('form').onsubmit=e=>{
   e.preventDefault()
   const url=new URL(document.querySelector('input').value)
   if(url.protocol==='https:' && /^[a-z0-9-]+[.]trycloudflare[.]com$/.test(url.hostname) && !url.port){
-    location.assign(url.origin+'/')
+    try {
+      const key='carcinization-playtest-player-v1'
+      let identity=localStorage.getItem(key)
+      if(!identity){identity=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(key,identity)}
+      if(!/^[0-9a-f]{64}$/.test(identity))throw Error('Invalid saved identity')
+      location.assign(url.origin+'/#player='+identity)
+    } catch { alert('Allow browser storage for this launcher to preserve your player save.') }
   }else alert('Use the HTTPS trycloudflare.com link sent by your host.')
 }
 </script></html>

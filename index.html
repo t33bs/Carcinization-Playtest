@@ -16,10 +16,23 @@ canvas{width:min(100vw,177.77778dvh);height:auto;touch-action:none;image-renderi
 <label>Host link<input type=url required placeholder="https://…trycloudflare.com"></label>
 <button>Open playtest</button><p>Paste the current link from your host. Enter the shared playtest code on the next page. Use the same browser to keep your save.</p></form>
 <script>
+const field=document.querySelector('input')
+function hostURL(text){
+  try{
+    const url=new URL(text)
+    if(url.protocol==='https:' && /^[a-z0-9-]+[.]trycloudflare[.]com$/.test(url.hostname) && !url.port && !url.username && !url.password && url.pathname==='/' && !url.search && !url.hash)return url
+  }catch{}
+  return null
+}
+const invitedHost=hostURL(new URLSearchParams(location.search).get('host')||'')
+if(invitedHost){
+  field.value=invitedHost.origin
+  document.querySelector('form p').textContent='Host link supplied. Confirm it matches the link your host sent, then open playtest. Enter the shared code on the next page. Use the same browser to keep your save.'
+}
 document.querySelector('form').onsubmit=e=>{
   e.preventDefault()
-  const url=new URL(document.querySelector('input').value)
-  if(url.protocol==='https:' && /^[a-z0-9-]+[.]trycloudflare[.]com$/.test(url.hostname) && !url.port){
+  const url=hostURL(field.value)
+  if(url){
     try {
       const key='carcinization-playtest-player-v1'
       let identity=localStorage.getItem(key)

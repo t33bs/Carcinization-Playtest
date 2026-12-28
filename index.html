@@ -14,7 +14,7 @@ canvas{width:min(100vw,177.77778dvh);height:auto;touch-action:none;image-renderi
 </style>
 <form><small>PRIVATE PLAYTEST • 0.21.2</small><h1>Carcinization</h1>
 <label>Host link<input type=url required placeholder="https://…trycloudflare.com"></label>
-<button type="submit" value="local">Open local-render playtest</button><button type="submit" value="stream" style="background:#584875;color:#fff6df">Open streamed fallback</button><p>Choose local rendering for smooth graphics on your device, or streamed fallback for the original full-game view. Enter the shared playtest code on the next page. Use the same browser to keep your save.</p></form>
+<button type="submit" value="local">Play the full game</button><button type="submit" value="stream" style="background:#584875;color:#fff6df">Open legacy streamed view</button><p>Play the same full game as the host, running in your browser. Enter the shared playtest code on the next page. Use the same browser to keep your own island and save.</p></form>
 <script>
 const field=document.querySelector('input')
 function hostURL(text){
@@ -27,7 +27,7 @@ function hostURL(text){
 const invitedHost=hostURL(new URLSearchParams(location.search).get('host')||'')
 if(invitedHost){
   field.value=invitedHost.origin
-  document.querySelector('form p').textContent='Host link supplied. Confirm it matches the link your host sent, then open local rendering (recommended) or streamed fallback. Enter the shared code on the next page. Use the same browser to keep your save.'
+  document.querySelector('form p').textContent='Host link supplied. Confirm it matches the link your host sent, then open the full game (recommended). Enter the shared code on the next page. Use the same browser to keep your save.'
 }
 document.querySelector('form').onsubmit=e=>{
   e.preventDefault()
